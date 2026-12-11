@@ -57,6 +57,26 @@ class ReturnTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):
                     reader.unpack(source, output)
 
+    def test_followup_requires_its_matching_study(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "study.json").write_text(json.dumps(self.study))
+            followup = root / "second.json"
+            followup.write_text(json.dumps({**self.study, "digest": "1" * 64}))
+            self.package["g4_review"]["dataset_sha256"] = "1" * 64
+            source = root / "return.json"
+            source.write_text(json.dumps(self.package))
+            output = root / "extracted"
+            with patch.object(reader, "ROOT", root):
+                with self.assertRaises(ValueError):
+                    reader.unpack(source, output)
+                self.assertFalse(output.exists())
+                reader.unpack(source, output, study_path=followup)
+            self.assertEqual(
+                json.loads((output / "g4-review.json").read_bytes()),
+                self.package["g4_review"],
+            )
+
     def test_rejects_incomplete_wrong_source_and_unattested_reviews(self):
         for change in (
             {"source": "machine"},

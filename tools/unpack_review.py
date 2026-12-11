@@ -97,11 +97,11 @@ def validate(package, study):
     return review, feedback
 
 
-def unpack(source: Path, output: Path) -> None:
+def unpack(source: Path, output: Path, *, study_path: Path | None = None) -> None:
     package = json.loads(
         source.read_text(encoding="utf-8-sig"), object_pairs_hook=unique
     )
-    study = json.loads((ROOT / "study.json").read_text(encoding="utf-8"))
+    study = json.loads((study_path or ROOT / "study.json").read_text(encoding="utf-8"))
     review, feedback = validate(package, study)
     if output.exists():
         raise FileExistsError("choose a new output directory")
@@ -122,9 +122,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("return_file", type=Path)
     parser.add_argument("new_directory", type=Path)
+    parser.add_argument("--study", type=Path, help="study.json for a follow-up round")
     args = parser.parse_args()
     try:
-        unpack(args.return_file, args.new_directory)
+        unpack(args.return_file, args.new_directory, study_path=args.study)
     except (OSError, ValueError) as error:
         parser.exit(2, f"Cannot unpack review: {error}\n")
     print("Extracted g4-review.json and artist-feedback.json.")

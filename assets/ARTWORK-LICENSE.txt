@@ -1,6 +1,7 @@
-The drawings and target guides in this directory come from the Image Harness
+The drawings and target guides in this repository come from the Image Harness
 project. The source manifest identifies the geometric artwork as MIT licensed.
 Source: https://github.com/d3fau1t11/Image-Harness/tree/97aa3a1ee3be536093ac4029e2495edf8cf9d34d/docs/development/evidence/G4
+Additional drawings: https://github.com/d3fau1t11/Image-Harness/tree/232a0f6dd9eddad5b04db13ec3e93a78c664f301/docs/development/evidence/G4/width-proportion
 
 MIT License
 

@@ -12,6 +12,17 @@ const choices = [
   ["uncertain", "unsure"],
 ];
 const allowed = (value) => choices.some(([key]) => key === value);
+const round = new URLSearchParams(location.search).get("round");
+const focused = round === "width-proportion";
+const studyPath = focused
+  ? "./rounds/width-proportion/study.json"
+  : "./study.json";
+const drawingsPath = focused
+  ? "./rounds/width-proportion/drawings/"
+  : "./assets/drawings/";
+const returnName = focused
+  ? "artist-review-width-proportion.json"
+  : "artist-review.json";
 let study, state, storageKey;
 let canSave = true;
 const language = () => copy[state.lang];
@@ -128,7 +139,7 @@ function samplePage(parent, sample) {
   const boards = element("div", undefined, "boards");
   boards.append(
     board(t.guide, "./assets/guides/" + sample.exercise + ".png", true, sample),
-    board(t.drawing, "./assets/drawings/" + sample.id + ".png", false, sample),
+    board(t.drawing, drawingsPath + sample.id + ".png", false, sample),
   );
   parent.append(
     boards,
@@ -180,12 +191,14 @@ function samplePage(parent, sample) {
 function finishPage(parent) {
   const t = language(),
     area = element("div", undefined, "finish");
-  inputField(area, t.feedback1, "practice", state.practice, true, (v) => {
-    state.practice = v;
-  });
-  inputField(area, t.feedback2, "missed", state.missed, true, (v) => {
-    state.missed = v;
-  });
+  if (!focused) {
+    inputField(area, t.feedback1, "practice", state.practice, true, (v) => {
+      state.practice = v;
+    });
+    inputField(area, t.feedback2, "missed", state.missed, true, (v) => {
+      state.missed = v;
+    });
+  }
   inputField(area, t.name, "reviewer", state.name, false, (v) => {
     state.name = v;
     state.attest = false;
@@ -215,14 +228,19 @@ function render(focus = false) {
   byId("en").setAttribute("aria-pressed", String(state.lang === "en"));
   byId("brand").textContent = t.brand;
   byId("step").textContent = end ? t.finalStep : t.step(state.index + 1, n);
-  byId("title").textContent = end ? t.finalTitle : t.titles[sample.exercise];
+  const finishTitle = focused ? t.finalStep : t.finalTitle;
+  byId("title").textContent = end ? finishTitle : t.titles[sample.exercise];
   const quick =
     state.lang === "am"
       ? " ለእያንዳንዱ ጥያቄ መልስ ይምረጡ። በመጨረሻ መልሶችዎን አውርደው ይላኩ።"
       : " Choose an answer for each question. At the end, download your answers and send the file back.";
-  byId("intro").textContent = end
-    ? t.finalIntro
-    : t.intents[sample.exercise] + (state.index === 0 ? quick : "");
+  if (end) {
+    byId("intro").textContent = focused ? t.focusedFinish : t.finalIntro;
+  } else {
+    const intents = focused ? t.focusedIntents : t.intents;
+    byId("intro").textContent =
+      intents[sample.exercise] + (state.index === 0 ? quick : "");
+  }
   byId("help-title").textContent = t.help;
   byId("help-text").textContent = t.instructions;
   byId("help").hidden = end;
@@ -312,16 +330,17 @@ function download() {
   );
   const link = element("a");
   link.href = url;
-  link.download = "artist-review.json";
+  link.download = returnName;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  byId("message").textContent = t.complete;
+  byId("message").textContent = t.complete(returnName);
   byId("message").focus();
 }
 async function start() {
-  const response = await fetch("./study.json");
+  if (round && !focused) throw Error("unknown study");
+  const response = await fetch(studyPath);
   if (!response.ok) throw Error("study");
   study = await response.json();
   storageKey = "artist-review:v1:" + study.digest;

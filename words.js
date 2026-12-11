@@ -34,8 +34,16 @@ const copy = {
     name: "Your name, initials or a nickname",
     attest: "I looked at the drawings and made these judgments myself.",
     download: "Download my answers",
-    complete:
-      "Your file is ready. Find artist-review.json in your downloads and send it as an attachment to the person who shared this link.",
+    complete: (name) =>
+      `Your file is ready. Find ${name} in your downloads and send it as an attachment to the person who shared this link.`,
+    focusedFinish:
+      "Your twelve answers are ready. Confirm your review and download the file to send back.",
+    focusedIntents: {
+      "parallel-strokes":
+        "For this drawing, look at the thickness of the three lines. The small blue dot in the guide gives you a unit of width.",
+      "wide-rectangle":
+        "Compare the width and height of each rectangle. A larger or smaller rectangle can still have the same proportions.",
+    },
     needName: "Enter a name, initials or a nickname to go with your review.",
     needAttest: "Please confirm that these are your own judgments.",
     saved: "Your progress is saved in this browser on this device.",
@@ -114,8 +122,16 @@ const copy = {
     name: "ስምዎ፣ የስምዎ መነሻ ፊደላት ወይም ቅጽል ስም",
     attest: "ሥዕሎቹን ራሴ ተመልክቼ የራሴን ግምገማ ሰጥቻለሁ።",
     download: "መልሶቼን አውርድ",
-    complete:
-      "ፋይሉ ዝግጁ ነው። artist-review.json የተሰኘውን ፋይል ካወረዷቸው ፋይሎች መካከል ያግኙት። አገናኙን ለላከልዎት ሰው በመልእክት አያይዘው ይላኩት።",
+    complete: (name) =>
+      `ፋይሉ ዝግጁ ነው። ${name} የተሰኘውን ፋይል ካወረዷቸው ፋይሎች መካከል ያግኙት። አገናኙን ለላከልዎት ሰው በመልእክት አያይዘው ይላኩት።`,
+    focusedFinish:
+      "አሥራ ሁለቱንም ጥያቄዎች መልሰዋል። ግምገማው የራስዎ መሆኑን ያረጋግጡ። ከዚያ ፋይሉን አውርደው ይላኩ።",
+    focusedIntents: {
+      "parallel-strokes":
+        "በዚህ ሥዕል የሦስቱን መስመሮች ውፍረት ይመልከቱ። ለማነጻጸር በናሙናው ላይ ያለውን ትንሽ ሰማያዊ ነጥብ ስፋት እንደ መለኪያ ይጠቀሙ።",
+      "wide-rectangle":
+        "የእያንዳንዱን አራት ማዕዘን ስፋት ከቁመቱ ጋር ያነጻጽሩ። አንዱ ከሌላው ቢያንስም ወይም ቢበልጥም ምጥጥናቸው ተመሳሳይ ሊሆን ይችላል።",
+    },
     needName: "እባክዎ ስምዎን፣ የስምዎን መነሻ ፊደላት ወይም ቅጽል ስም ያስገቡ።",
     needAttest: "እባክዎ የሰጡት ግምገማ የራስዎ መሆኑን ያረጋግጡ።",
     saved: "መልሶችዎ በዚህ መሣሪያ ላይ በዚህ አሳሽ ውስጥ ይቀመጣሉ።",

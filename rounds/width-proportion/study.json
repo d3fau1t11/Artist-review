@@ -1,0 +1,176 @@
+{
+  "protocol": "foundations-review-v1",
+  "dataset": "foundations-width-proportion",
+  "version": 1,
+  "digest": "a6616503eed461149fc27034914ddfb5ef47c4af05e19cab79b148b7021855f6",
+  "cases": [
+    {
+      "id": "wp-01",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "a7906ccca09819b39caae8648074989f4aabd1e8c21782fc637dfcc28b0f645e",
+      "criteria": [
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "wp-02",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "4fa331e89994cb85cecbce0f28707cc9fa425d2ec4ed388ca36014bff5e4d348",
+      "criteria": [
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "wp-03",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "9d42451a52d61f85ab6d6dc3614427816c48cc36f210692f30ee9f76655abe55",
+      "criteria": [
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "wp-04",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "6ef1ab38ba542beddf57f982aedaaa4947f20dabe7868cc317fec832d5bf4469",
+      "criteria": [
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "wp-05",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "77029b2b1de1d49702e45115cd88bb1eeb5cfc779e5b9294b25e8cefae4f3771",
+      "criteria": [
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "wp-06",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "325d1f248fb814b6fcf2057c2e4bb9b72ebd9640f338dff3d5b72618976818ae",
+      "criteria": [
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "wp-07",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "30139f4f1475035dc4c32736760e2457697c71b283657ce7c831b9dc576b8eaf",
+      "criteria": [
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "wp-08",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "8c5a0ea3aa9ca7ec12458e4e257cd87a72f37478931d96d9746518beab4be3fe",
+      "criteria": [
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "wp-09",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "c799559022a62a7f89bca8c8752d303bed17c5f2f4ffcf31a02e81c55d7f46dc",
+      "criteria": [
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "wp-10",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "72ee27af922a630833f9886917112778cf4492b644f69d3855d30e6fa0e76cf4",
+      "criteria": [
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "wp-11",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "874caa7de485fccaf9c5d7e762dfff7323c3d6430aaf3093d3448c4987aa0097",
+      "criteria": [
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "wp-12",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "b65d1968e2df9ea7e2d700a29c91b6af70a1eb858ca070cc291f0038c14722c6",
+      "criteria": [
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    }
+  ]
+}

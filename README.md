@@ -2,6 +2,8 @@
 
 [Open the artist questionnaire](https://d3fau1t11.github.io/Artist-review/)
 
+[Open the 12-drawing follow-up on stroke thickness and rectangle proportions](https://d3fau1t11.github.io/Artist-review/?round=width-proportion)
+
 The artist compares 16 drawings with their guides in Amharic or English, answers 56 visual questions, and can add drawing notes and advice on practice and expressive quality. A draft stays in the current browser. At the end, the artist enters a name or initials, confirms an independent review, and downloads **artist-review.json** to return to the person who sent the link. All site assets are served from this repository.
 
 ## Process a returned file
@@ -13,6 +15,12 @@ python tools/unpack_review.py PATH_TO_RETURNED_JSON NEW_PRIVATE_DIRECTORY
 ```
 
 Use the extracted `g4-review.json` with Image Harness `vision benchmark --manifest MANIFEST --review REVIEW`. The extractor preserves the original G4 object. `artist-feedback.json` contains the chosen language, optional case notes and two optional open-ended answers. Those observations can inform future exercises.
+
+For the follow-up the artist returns **artist-review-width-proportion.json**. Extract it into a new private directory using its own study, then use the [matching Image Harness manifest](https://github.com/d3fau1t11/Image-Harness/blob/232a0f6dd9eddad5b04db13ec3e93a78c664f301/docs/development/evidence/G4/width-proportion/manifest.json).
+
+```text
+python tools/unpack_review.py PATH_TO_FOLLOWUP_JSON NEW_PRIVATE_DIRECTORY --study rounds/width-proportion/study.json
+```
 
 ## Provenance and hosting
 

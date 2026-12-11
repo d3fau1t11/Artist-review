@@ -1,0 +1,11 @@
+# AR-002 handoff — focused consultation
+
+Developer 2 (`d3fau1t11`) used Codex on 2026-12-11. The start was [`73f9726`](https://github.com/d3fau1t11/Artist-review/commit/73f9726549fb5a9a0f15cc4317acfdf3d49f46d3). The focused website and return tool were published at [`e75fca0edc7b5b0ac4904bcb028cc796e2ab6c41`](https://github.com/d3fau1t11/Artist-review/commit/e75fca0edc7b5b0ac4904bcb028cc796e2ab6c41). The final report and documentation revision are recorded in [issue #2](https://github.com/d3fau1t11/Artist-review/issues/2). [Release report](../reports/2026-12-11-AR-002-focused-review-report.md)
+
+The owner forwards [the new questionnaire](https://d3fau1t11.github.io/Artist-review/?round=width-proportion) and receives `artist-review-width-proportion.json`. Both URLs and their browser drafts remain usable. The new cases live under `rounds/width-proportion/`. Routing and export are in `review.js` and `words.js`. `tools/unpack_review.py` accepts a trusted local study path. The closed first consultation supplied a validated return with 56 judgments. [First-round results](https://github.com/d3fau1t11/Image-Harness/blob/24e688ff54eeb44d821284973c07b0906612d6ee/docs/development/reports/2026-12-11-G4-artist-benchmark-report.md)
+
+1. Preserve the new return privately. From Artist-review run `python tools/unpack_review.py PATH_TO_RETURN NEW_PRIVATE_DIRECTORY --study rounds/width-proportion/study.json`.
+2. From Image Harness run `py -3.14 -m image_harness.cli vision benchmark --manifest docs/development/evidence/G4/width-proportion/manifest.json --review PATH_TO_EXTRACTED_G4_REVIEW`. Keep the identifiable output private.
+3. Report the two focal rows on each split, including uncertainties and zero denominators. Keep optional notes separate. The remaining catalog criteria were outside the twelve-question instrument. [Frozen analysis plan](https://github.com/d3fau1t11/Image-Harness/blob/232a0f6dd9eddad5b04db13ec3e93a78c664f301/docs/development/evidence/G4/width-proportion/README.md) · [G4 issue](https://github.com/d3fau1t11/Image-Harness/issues/10)
+
+Four extractor tests and fictional browser returns for both rounds passed. The new fixture was rejected by the real manifest. Public deployment evidence and current limitations are in the release report. The new round still needs human observations.

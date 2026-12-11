@@ -1,0 +1,16 @@
+# AR-002 focused artist review
+
+Developer 2 (`d3fau1t11`), Codex, 2026-12-11. The first independent review is processed. The second questionnaire asks one question about each of 12 new drawings. Six questions address line thickness and six address the width-to-height ratio of rectangles. The artist can choose “Hard to tell”, leave a note, or resume later in the same browser. The owner receives one `artist-review-width-proportion.json` attachment. [Questionnaire](https://d3fau1t11.github.io/Artist-review/?round=width-proportion) · [Issue #2](https://github.com/d3fau1t11/Artist-review/issues/2)
+
+The page starts in Amharic and can switch to English. It reuses the two original target guides and the existing review component. The new URL selects a separate study, draft namespace and download name. The first round retains its original URL, 16 images, 56 questions and return format. The new data contains the two original criterion minima, original guide dimensions and hashes of the new PNGs. The Image Harness manifest fixes the source plans and split before review. No results or split assignments appear in the form. [Study](../../../rounds/width-proportion/study.json) · [Source and analysis plan](https://github.com/d3fau1t11/Image-Harness/tree/232a0f6dd9eddad5b04db13ec3e93a78c664f301/docs/development/evidence/G4/width-proportion)
+
+| Check | Outcome |
+|---|---|
+| Content identity | All 12 drawings match their frozen source PNGs. The plan and raster hashes are disjoint from round one. Digest `a6616503eed461149fc27034914ddfb5ef47c4af05e19cab79b148b7021855f6`. |
+| Local browser | Both rounds rendered. The new page switched languages, used separate drafts, required one answer per drawing and independent attestation, restored a saved answer after reload and downloaded the correct filename. A separate fictional run also completed the original 56-question round. |
+| Extractor and integration | All four Python tests passed, including wrong-study rejection and extraction with an explicit matching study. A browser return carrying a fictional digest passed through the extractor and real Image Harness benchmark for that fixture. The real manifest rejected it. |
+| Styles and code | JavaScript syntax, Prettier, Python Ruff lint and format, and staged whitespace checks passed on Windows. |
+| Deployment | GitHub Pages built and deployed [`e75fca0edc7b5b0ac4904bcb028cc796e2ab6c41`](https://github.com/d3fau1t11/Artist-review/commit/e75fca0edc7b5b0ac4904bcb028cc796e2ab6c41) from shared `main`. [Pages run](https://github.com/d3fau1t11/Artist-review/actions/runs/48872851513) |
+| Live browser | PASS on both public URLs. Chromium rendered Amharic and English at desktop and phone widths. The new page loaded its 12 correct PNGs and two guides. The original page loaded its 16 correct PNGs and six guides. Both sessions started blank and recorded zero page errors or form submissions. |
+
+The outstanding input is an artist's independently completed second-round file. Retain any optional drawing notes privately. The handoff gives the extraction command and the matching benchmark. [Handoff](../handoffs/2026-12-11-AR-002-focused-review-handoff.md) · [Prompt](../prompts/2026-12-11-AR-002-prompt.md)

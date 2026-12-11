@@ -31,3 +31,5 @@ GitHub Pages serves the root of `main`. The site uses static HTML, CSS and JavaS
 [Future artist-question workflow](AGENTS.md) · [AR-001 issue](https://github.com/d3fau1t11/Artist-review/issues/1)
 
 [Project status](docs/PROJECT_STATUS.md) · [Release report](docs/development/reports/2026-12-11-AR-001-artist-review-report.md) · [Handoff](docs/development/handoffs/2026-12-11-AR-001-artist-review-handoff.md)
+
+[Follow-up verification](docs/development/reports/2026-12-11-AR-002-focused-review-report.md) · [Current return handoff](docs/development/handoffs/2026-12-11-AR-002-focused-review-handoff.md)

@@ -1,0 +1,392 @@
+{
+  "protocol": "foundations-review-v1",
+  "dataset": "foundations-geometry",
+  "version": 1,
+  "digest": "38fde3bf44aa23e93dc96097f1713d03c9beaadd8177ece931ed95d28c410750",
+  "cases": [
+    {
+      "id": "case-01",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "72443c90d9d63caf86e4518b807ca2dd997679b4209f84284095f4cc1fc12754",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        },
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "case-02",
+      "exercise": "horizontal-line",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "3b23ae473841d7c7606832af2a4e6a9e9f1b8ffdf11f13511898bd266806c7e2",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        }
+      ]
+    },
+    {
+      "id": "case-03",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "917cc3bc511f10aea8352213676024fe592b16387bb1d4053d2059f6e6b1a4cf",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "case-04",
+      "exercise": "triangle-landmarks",
+      "width": 64,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "0b948de0d8c13c95d78faa09012705b8b6524ed6b6cd8e444585ea142464f350",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.95
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.95
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        }
+      ]
+    },
+    {
+      "id": "case-05",
+      "exercise": "horizontal-line",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "7ebd145d8d313ef19d4ed08337d7bb77a4c8e188e4cb36c75a1405f44b9ab756",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        }
+      ]
+    },
+    {
+      "id": "case-06",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "3cac7abdcd244e85628e14133d131498bc6a0f7089fc31428b0666918300f613",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "case-07",
+      "exercise": "triangle-landmarks",
+      "width": 64,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "93d26a4f37011b85f570c7eca841d372a808473d9e4da57c7e251c9e1eb7b751",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.95
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.95
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        }
+      ]
+    },
+    {
+      "id": "case-08",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "f91d2fff23861fe489012daa73e5988e4f0bdb8cb4ec3ad9af8e0823268446a1",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        },
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "case-09",
+      "exercise": "diagonal-line",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "1f828324e08551bc5713565bede4b9035ba2dff454c3d39d9ade713c33bea2ad",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        }
+      ]
+    },
+    {
+      "id": "case-10",
+      "exercise": "rectangle-outline",
+      "width": 64,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "c0b7dcad07c05d066599a5e4f2ad9ed2d80c5c08b89fda086747f245e0adfe4b",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        }
+      ]
+    },
+    {
+      "id": "case-11",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "405fb1bf6b4596c6fc863894673193568e4bc03d4c510d7d38214ff58902a011",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        },
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "case-12",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "8afca7788943237849c8937768b71ce24b40d4fce121fef322d109c4c4c7e5c4",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "case-13",
+      "exercise": "parallel-strokes",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "a33a9020f2910db7d927edf10aa540596b813ca5b294b222871506208a072372",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "stroke-width",
+          "minimum": 0.9
+        }
+      ]
+    },
+    {
+      "id": "case-14",
+      "exercise": "wide-rectangle",
+      "width": 80,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "efdbd86b427e7020191a5786094aac759df020784bfdf6705585455e6f8b44e6",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        },
+        {
+          "id": "bounds-proportion",
+          "minimum": 0.95
+        }
+      ]
+    },
+    {
+      "id": "case-15",
+      "exercise": "rectangle-outline",
+      "width": 64,
+      "height": 64,
+      "hasProbe": true,
+      "imageSha256": "19c6e807fa849057a00551aefa4b431272e437fc731553d73ac185915f2203bd",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        },
+        {
+          "id": "enclosure",
+          "minimum": 1.0
+        }
+      ]
+    },
+    {
+      "id": "case-16",
+      "exercise": "horizontal-line",
+      "width": 64,
+      "height": 64,
+      "hasProbe": false,
+      "imageSha256": "d736f8247ba2277a5ae58141145009f0cffa807bb4563e4dbe88b6891e074467",
+      "criteria": [
+        {
+          "id": "path-coverage",
+          "minimum": 0.9
+        },
+        {
+          "id": "path-adherence",
+          "minimum": 0.9
+        },
+        {
+          "id": "landmark-coverage",
+          "minimum": 1.0
+        }
+      ]
+    }
+  ]
+}

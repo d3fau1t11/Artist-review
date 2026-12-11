@@ -1,0 +1,8 @@
+# Next Development Step — Shared Continuity Pointer
+
+**2026-12-11 · AR-001 · G4 independent artist review.** The published questionnaire is ready for the owner to forward. The artist's return is the outstanding input. [Public questionnaire](https://d3fau1t11.github.io/Artist-review/) · [Handoff](handoffs/2026-12-11-AR-001-artist-review-handoff.md)
+
+- The tested website revision on shared `main` is [`ce7f474360cdd399dd764fd84c261d18a22116f8`](https://github.com/d3fau1t11/Artist-review/commit/ce7f474360cdd399dd764fd84c261d18a22116f8). The issue records the final documentation revision and Pages deployment. [AR-001](https://github.com/d3fau1t11/Artist-review/issues/1)
+- The website, source drawings, six guides and return-file extractor are published. Chromium exercised both languages and a complete fictional return. All three extractor tests passed, and the Image Harness benchmark rejected the fictional data against the real manifest. [Verification report](reports/2026-12-11-AR-001-artist-review-report.md)
+- When the owner receives `artist-review.json`, preserve the original privately. Follow the [return procedure](../../README.md#process-a-returned-file) to extract the independent judgments and optional advice. Run the Image Harness benchmark on the frozen manifest and record observed per-criterion results on [G4 issue #10](https://github.com/d3fau1t11/Image-Harness/issues/10).
+- Keep the current URL, drawings, rubric and digest available to anyone returning to an unfinished review. Use a separate URL and draft namespace for a future round. [Source manifest](https://github.com/d3fau1t11/Image-Harness/blob/97aa3a1ee3be536093ac4029e2495edf8cf9d34d/docs/development/evidence/G4/manifest.json)

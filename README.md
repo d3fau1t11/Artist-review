@@ -21,3 +21,5 @@ The source is the [frozen Image Harness G4 release](https://github.com/d3fau1t11
 GitHub Pages serves the root of `main`. The site uses static HTML, CSS and JavaScript. To preview locally, serve the repository with `python -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/`.
 
 [Future artist-question workflow](AGENTS.md) · [AR-001 issue](https://github.com/d3fau1t11/Artist-review/issues/1)
+
+[Project status](docs/PROJECT_STATUS.md) · [Release report](docs/development/reports/2026-12-11-AR-001-artist-review-report.md) · [Handoff](docs/development/handoffs/2026-12-11-AR-001-artist-review-handoff.md)

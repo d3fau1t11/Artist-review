@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="am">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>የሥዕል ግምገማ · Artist Review</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="review.js"></script>
+<main>
+<header><strong>የሥዕል ግምገማ · Artist Review</strong><div><button id="am">አማርኛ</button><button id="en">English</button></div></header>
+<p id="status" role="status">ሥዕሎቹ እየተጫኑ ነው… / Loading drawings…</p>
+<section id="app" hidden>
+<div class="line"><b id="step"></b><span id="count"></span></div>
+<progress id="bar" max="350" value="0"></progress>
+<details id="help" open><summary id="how"></summary><p id="instructions"></p></details>
+<div id="work">
+<section id="panel">
+<h1 id="intent"></h1>
+<img id="art" alt="">
+</section>
+<div id="questions"></div>
+</div>
+<section id="end" hidden>
+<h1 id="thanks"></h1><p id="send"></p>
+<label><span id="practiceLabel"></span><textarea id="practice" maxlength="2000"></textarea></label>
+<label><span id="moreLabel"></span><textarea id="more" maxlength="2000"></textarea></label>
+<label><span id="nameLabel"></span><input id="name" maxlength="80" autocomplete="off"></label>
+<label class="line"><input type="checkbox" id="attest"><span id="confirm"></span></label>
+</section>
+<p id="alert" role="alert" tabindex="-1"></p>
+<nav><button id="back"></button><button id="next"></button></nav>
+<p id="saved"></p>
+<details><summary id="tools"></summary>
+<p id="restoreHelp"></p>
+<button id="backup"></button>
+<label><span id="resume"></span><input type="file" accept=".json,application/json" id="restore"></label>
+</details>
+</section>
+</main></html>

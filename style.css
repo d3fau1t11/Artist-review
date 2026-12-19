@@ -178,6 +178,19 @@ details p {
   gap: 12px;
   margin: 16px 0 6px;
 }
+.single-board {
+  grid-template-columns: minmax(0, 520px);
+}
+.single-board .board {
+  height: auto;
+  min-height: 0;
+  padding: 8px;
+}
+.single-board .board img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
 figure {
   margin: 0;
   border: 1px solid var(--line);

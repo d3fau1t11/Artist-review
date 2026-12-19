@@ -1,0 +1,190 @@
+{
+  "protocol": "paint-artwork-visual-review-v1",
+  "dataset": "paint-artwork",
+  "version": 1,
+  "title": {
+    "en": "Paint Artwork Review",
+    "am": "በፔይንት የተሣሉ ሥዕሎች ግምገማ"
+  },
+  "instructions": {
+    "en": "Read the intended subject, then answer from what you see. Choose Yes, No or Hard to tell. Use Hard to tell if the feature cannot be judged from the drawing. After the last drawing, download the JSON file and send it to the person who shared this link.",
+    "am": "ሥዕሉ ለማሳየት የታሰበውን መግለጫ ያንብቡ። ከዚያ በሥዕሉ ላይ በሚያዩት መሠረት «አዎ»፣ «አይ» ወይም «ለመለየት ይከብዳል» ይምረጡ። ከሥዕሉ ላይ ለመወሰን ከከበደዎት «ለመለየት ይከብዳል» የሚለውን ይምረጡ። የመጨረሻውን ሥዕል ከገመገሙ በኋላ የJSON ፋይሉን አውርደው አገናኙን ለሰጠዎት ሰው ይላኩ።"
+  },
+  "cases": [
+    {
+      "id": "cottage-hillside",
+      "width": 320,
+      "height": 240,
+      "title": {
+        "en": "Cottage on a hillside",
+        "am": "በኮረብታ ላይ ያለ ትንሽ ቤት"
+      },
+      "intent": {
+        "en": "The drawing aims to show a small cottage with a peaked roof, a door and two windows, beside a tree on a sunny hillside.",
+        "am": "ሥዕሉ ፀሐያማ በሆነ ኮረብታ ላይ ከዛፍ አጠገብ ያለ፣ ሹል ጣሪያ፣ በርና ሁለት መስኮቶች ያሉት ትንሽ ቤት ለማሳየት የተሣለ ነው።"
+      },
+      "criteria": [
+        {
+          "id": "visible-parts",
+          "question": {
+            "en": "Are the main parts of this subject clearly visible?",
+            "am": "የዚህ ሥዕል ዋና ዋና ክፍሎች በግልጽ ይታያሉ?"
+          }
+        },
+        {
+          "id": "intended-form",
+          "question": {
+            "en": "Does the overall shape convey the subject described above?",
+            "am": "የሥዕሉ አጠቃላይ ቅርጽ ከላይ የተገለጸውን ነገር በግልጽ ያሳያል?"
+          }
+        },
+        {
+          "id": "closed-outlines",
+          "question": {
+            "en": "Do both window outlines look closed?",
+            "am": "የሁለቱም መስኮቶች ዙሪያ መስመሮች የተዘጉ ይመስላሉ?"
+          }
+        },
+        {
+          "id": "plausible-proportions",
+          "question": {
+            "en": "Do the relative sizes of the subject’s parts look believable for this kind of drawing?",
+            "am": "የክፍሎቹ መጠን እርስ በርስ ሲነጻጸር ለዚህ ዓይነት ሥዕል ተገቢ ይመስላል?"
+          }
+        },
+        {
+          "id": "distinctive-features",
+          "question": {
+            "en": "Can you pick out the roof peak, the window dividers and the door handle?",
+            "am": "የጣሪያውን ጫፍ፣ የመስኮቶቹን መከፋፈያዎችና የበሩን እጀታ መለየት ይችላሉ?"
+          }
+        },
+        {
+          "id": "line-quality",
+          "question": {
+            "en": "Does the way thick and thin lines are used help you read the shapes and details clearly?",
+            "am": "ወፍራምና ቀጭን መስመሮች የተጠቀሙበት መንገድ ቅርጾቹንና ዝርዝሮቹን በግልጽ ለማየት ይረዳል?"
+          }
+        }
+      ],
+      "png_sha256": "89472af12cdb3ca71b358ece2f81ad6f6e193e15a6f5951381da513986577793"
+    },
+    {
+      "id": "vintage-pickup",
+      "width": 304,
+      "height": 224,
+      "title": {
+        "en": "Vintage pickup truck",
+        "am": "የድሮ ፒክአፕ መኪና"
+      },
+      "intent": {
+        "en": "The drawing aims to show a red vintage pickup from the side, with a cargo bed, cab, hood and two visible wheels.",
+        "am": "ሥዕሉ የጭነት ቦታ፣ የሾፌር ክፍል፣ የሞተር ክዳንና ሁለት ጎማዎች ያሉትን ቀይ የድሮ ፒክአፕ ከጎን ለማሳየት የተሣለ ነው።"
+      },
+      "criteria": [
+        {
+          "id": "visible-parts",
+          "question": {
+            "en": "Are the main parts of this subject clearly visible?",
+            "am": "የዚህ ሥዕል ዋና ዋና ክፍሎች በግልጽ ይታያሉ?"
+          }
+        },
+        {
+          "id": "intended-form",
+          "question": {
+            "en": "Does the overall shape convey the subject described above?",
+            "am": "የሥዕሉ አጠቃላይ ቅርጽ ከላይ የተገለጸውን ነገር በግልጽ ያሳያል?"
+          }
+        },
+        {
+          "id": "closed-outlines",
+          "question": {
+            "en": "Do both tire outlines look closed?",
+            "am": "የሁለቱም ጎማዎች ዙሪያ መስመሮች የተዘጉ ይመስላሉ?"
+          }
+        },
+        {
+          "id": "plausible-proportions",
+          "question": {
+            "en": "Do the relative sizes of the subject’s parts look believable for this kind of drawing?",
+            "am": "የክፍሎቹ መጠን እርስ በርስ ሲነጻጸር ለዚህ ዓይነት ሥዕል ተገቢ ይመስላል?"
+          }
+        },
+        {
+          "id": "distinctive-features",
+          "question": {
+            "en": "Can you pick out the side window, door handle and front lamp?",
+            "am": "የጎን መስኮቱን፣ የበሩን እጀታና የፊት መብራቱን መለየት ይችላሉ?"
+          }
+        },
+        {
+          "id": "line-quality",
+          "question": {
+            "en": "Does the way thick and thin lines are used help you read the shapes and details clearly?",
+            "am": "ወፍራምና ቀጭን መስመሮች የተጠቀሙበት መንገድ ቅርጾቹንና ዝርዝሮቹን በግልጽ ለማየት ይረዳል?"
+          }
+        }
+      ],
+      "png_sha256": "cbb9b2ff64086c60ba59d79ed2a21c4b18d91828a457b0fc3e8833816472691b"
+    },
+    {
+      "id": "ginger-cat",
+      "width": 304,
+      "height": 232,
+      "title": {
+        "en": "Ginger cat",
+        "am": "ብርቱካናማ ድመት"
+      },
+      "intent": {
+        "en": "The drawing aims to show a ginger cat sitting upright, with pointed ears, front paws and a curled tail.",
+        "am": "ሥዕሉ ሹል ጆሮዎች፣ የፊት እግሮችና የተጠማዘዘ ጅራት ያላትን ተቀምጣ ያለች ብርቱካናማ ድመት ለማሳየት የተሣለ ነው።"
+      },
+      "criteria": [
+        {
+          "id": "visible-parts",
+          "question": {
+            "en": "Are the main parts of this subject clearly visible?",
+            "am": "የዚህ ሥዕል ዋና ዋና ክፍሎች በግልጽ ይታያሉ?"
+          }
+        },
+        {
+          "id": "intended-form",
+          "question": {
+            "en": "Does the overall shape convey the subject described above?",
+            "am": "የሥዕሉ አጠቃላይ ቅርጽ ከላይ የተገለጸውን ነገር በግልጽ ያሳያል?"
+          }
+        },
+        {
+          "id": "closed-outlines",
+          "question": {
+            "en": "Do both eye outlines look closed?",
+            "am": "የሁለቱም ዓይኖች ዙሪያ መስመሮች የተዘጉ ይመስላሉ?"
+          }
+        },
+        {
+          "id": "plausible-proportions",
+          "question": {
+            "en": "Do the relative sizes of the subject’s parts look believable for this kind of drawing?",
+            "am": "የክፍሎቹ መጠን እርስ በርስ ሲነጻጸር ለዚህ ዓይነት ሥዕል ተገቢ ይመስላል?"
+          }
+        },
+        {
+          "id": "distinctive-features",
+          "question": {
+            "en": "Can you pick out both eyes, the nose and the whiskers?",
+            "am": "ሁለቱንም ዓይኖች፣ አፍንጫዋንና የፊቷን ጢም መለየት ይችላሉ?"
+          }
+        },
+        {
+          "id": "line-quality",
+          "question": {
+            "en": "Does the way thick and thin lines are used help you read the shapes and details clearly?",
+            "am": "ወፍራምና ቀጭን መስመሮች የተጠቀሙበት መንገድ ቅርጾቹንና ዝርዝሮቹን በግልጽ ለማየት ይረዳል?"
+          }
+        }
+      ],
+      "png_sha256": "ce927e5101931de73a639307f903e034ad92189cd6558d661d5fcf453b151a5c"
+    }
+  ],
+  "digest": "bbd7673851ba7f6492bd6acf42f3a0ab6bf635206ff5d27f129915007a7f90a7"
+}

@@ -14,15 +14,10 @@ const choices = [
 const allowed = (value) => choices.some(([key]) => key === value);
 const round = new URLSearchParams(location.search).get("round");
 const focused = round === "width-proportion";
-const studyPath = focused
-  ? "./rounds/width-proportion/study.json"
-  : "./study.json";
-const drawingsPath = focused
-  ? "./rounds/width-proportion/drawings/"
-  : "./assets/drawings/";
-const returnName = focused
-  ? "artist-review-width-proportion.json"
-  : "artist-review.json";
+const artwork = round === "paint-artwork-v1";
+const studyPath = focused || artwork ? "./rounds/" + round + "/study.json" : "./study.json";
+const drawingsPath = focused || artwork ? "./rounds/" + round + "/drawings/" : "./assets/drawings/";
+const returnName = focused || artwork ? "artist-review-" + round + ".json" : "artist-review.json";
 let study, state, storageKey;
 let canSave = true;
 const language = () => copy[state.lang];
@@ -107,7 +102,7 @@ function board(label, path, guide, sample) {
   img.src = path;
   img.width = sample.width;
   img.height = sample.height;
-  img.alt = label + " · " + language().titles[sample.exercise];
+  img.alt = label + " · " + (artwork ? sample.title[state.lang] : language().titles[sample.exercise]);
   img.addEventListener("error", () => {
     if (img.isConnected)
       byId("message").textContent =
@@ -137,19 +132,17 @@ function inputField(parent, labelText, key, current, multiline, onEdit) {
 function samplePage(parent, sample) {
   const t = language();
   const boards = element("div", undefined, "boards");
-  boards.append(
-    board(t.guide, "./assets/guides/" + sample.exercise + ".png", true, sample),
-    board(t.drawing, drawingsPath + sample.id + ".png", false, sample),
-  );
-  parent.append(
-    boards,
-    element("p", t.legend + (sample.hasProbe ? t.probe : ""), "caption"),
-    element("h2", t.questions),
-  );
+  if (artwork) boards.classList.add("single-board");
+  else boards.append(board(t.guide, "./assets/guides/" + sample.exercise + ".png", true, sample));
+  boards.append(board(t.drawing, drawingsPath + sample.id + ".png", false, sample));
+  parent.append(boards);
+  if (!artwork)
+    parent.append(element("p", t.legend + (sample.hasProbe ? t.probe : ""), "caption"));
+  parent.append(element("h2", t.questions));
   for (const rule of sample.criteria) {
     const group = element("fieldset");
     group.dataset.metric = rule.id;
-    group.append(element("legend", question(rule)));
+    group.append(element("legend", artwork ? rule.question[state.lang] : question(rule)));
     const options = element("div", undefined, "options");
     for (const [value, label] of choices) {
       const option = element("label", undefined, "option"),
@@ -223,13 +216,15 @@ function render(focus = false) {
     end = state.index === n,
     sample = study.cases[state.index];
   document.documentElement.lang = state.lang;
-  document.title = t.brand + " · Drawing Foundations";
+  document.title = t.brand + " · " + (artwork ? study.title[state.lang] : "Drawing Foundations");
   byId("am").setAttribute("aria-pressed", String(state.lang === "am"));
   byId("en").setAttribute("aria-pressed", String(state.lang === "en"));
   byId("brand").textContent = t.brand;
   byId("step").textContent = end ? t.finalStep : t.step(state.index + 1, n);
   const finishTitle = focused ? t.finalStep : t.finalTitle;
-  byId("title").textContent = end ? finishTitle : t.titles[sample.exercise];
+  byId("title").textContent = end
+    ? finishTitle
+    : artwork ? sample.title[state.lang] : t.titles[sample.exercise];
   const quick =
     state.lang === "am"
       ? " ለእያንዳንዱ ጥያቄ መልስ ይምረጡ። በመጨረሻ መልሶችዎን አውርደው ይላኩ።"
@@ -239,10 +234,11 @@ function render(focus = false) {
   } else {
     const intents = focused ? t.focusedIntents : t.intents;
     byId("intro").textContent =
-      intents[sample.exercise] + (state.index === 0 ? quick : "");
+      (artwork ? sample.intent[state.lang] : intents[sample.exercise]) +
+      (state.index === 0 ? quick : "");
   }
   byId("help-title").textContent = t.help;
-  byId("help-text").textContent = t.instructions;
+  byId("help-text").textContent = artwork ? study.instructions[state.lang] : t.instructions;
   byId("help").hidden = end;
   byId("message").textContent = "";
   const content = byId("content");
@@ -339,7 +335,7 @@ function download() {
   byId("message").focus();
 }
 async function start() {
-  if (round && !focused) throw Error("unknown study");
+  if (round && !focused && !artwork) throw Error("unknown study");
   const response = await fetch(studyPath);
   if (!response.ok) throw Error("study");
   study = await response.json();
@@ -373,9 +369,9 @@ async function start() {
     const images = [...document.querySelectorAll(".board img")];
     if (images.some((img) => !img.complete || img.naturalWidth === 0)) {
       warn(
-        state.lang === "am"
-          ? "ሁለቱም ምስሎች እስኪታዩ ይጠብቁ።"
-          : "Wait for both drawings to load.",
+        artwork
+          ? state.lang === "am" ? "ሥዕሉ እስኪታይ ይጠብቁ።" : "Wait for the drawing to load."
+          : state.lang === "am" ? "ሁለቱም ምስሎች እስኪታዩ ይጠብቁ።" : "Wait for both drawings to load.",
         byId("message"),
       );
       return;
